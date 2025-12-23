@@ -1,5 +1,6 @@
-package com.example.orderservice;
+package com.example.orderservice.entity;
 
+import com.example.orderservice.dto.OrderItemRequestDTO;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
@@ -14,13 +15,16 @@ public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
-    private String customerType;
+
+    @Enumerated(EnumType.STRING)
+    private CustomerType customerType;
     private Double total;
-    private String status;
-    
+
+    @Enumerated(EnumType.STRING)
+    private OrderStatus status;
+
     @ElementCollection
-    private List<String> items = new ArrayList<>();
+    private List<OrderItem> items = new ArrayList<>();
     
     private LocalDateTime createdAt;
     
